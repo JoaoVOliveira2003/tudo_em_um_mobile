@@ -1,0 +1,3 @@
+quasar dev -m capacitor -T android
+
+ai abre o android studio dps abre a coisinha
