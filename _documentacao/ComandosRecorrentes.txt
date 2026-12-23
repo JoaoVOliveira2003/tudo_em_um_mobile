@@ -1,0 +1,5 @@
+quasar dev -m capacitor -T android
+ai abre o android studio dps abre a coisinha
+----
+yarn sequelize-cli migration:generate --name nome-da-migration
+yarn sequelize-cli db:migrate
