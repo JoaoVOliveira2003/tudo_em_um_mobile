@@ -4,9 +4,9 @@
 module.exports = {
   async up(queryInterface) {
     await queryInterface.bulkInsert("academia_treino_dia", [
-      { nome: "Peito, Ombro e Tríceps", ordem: 1, ativo: true },
-      { nome: "Costas e Bíceps", ordem: 2, ativo: true },
-      { nome: "Pernas e Abdominal", ordem: 3, ativo: true },
+      { nome: "Treino 1 - Peito, Ombro e Tríceps", ordem: 1, ativo: true },
+      { nome: "Treino 2 -Costas e Bíceps", ordem: 2, ativo: true },
+      { nome: "Treino 3 -Pernas e Abdominal", ordem: 3, ativo: true },
     ]);
 
     await queryInterface.bulkInsert("academia_treino_dia_exercicio", [
