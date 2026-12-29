@@ -1,6 +1,6 @@
 <template>
   <q-page padding>
-    <div class="text-h5 text-weight-bold text-green-10 q-mb-md">Meus treinos</div>
+    <div class="text-h5 text-weight-bold text-green-10 q-mb-md">Academia</div>
 
     <calendario v-model="dataSelecionada" class="q-mb-xl" />
 

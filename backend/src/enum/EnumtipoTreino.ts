@@ -20,7 +20,3 @@ export function getTipoTreino(codigo: number): string {
   return TipoTreinoLista.find(item => item.codigo === codigo)?.descricao ?? 'Não encontrado';
 }
 
-// const options = TipoTreinoLista.map(item => ({
-//   label: item.descricao,
-//   value: item.codigo
-// }));
