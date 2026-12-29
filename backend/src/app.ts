@@ -5,10 +5,13 @@ import "dotenv/config";
 
 import "./schema/1associations";
 import { routerAcademiaTreinoDias } from "./routes/academiaTreinoDia";
+import { routerAcademiaTreinoExecucao } from "./routes/academiaTreinoExecucao";
+import { routerAcademiaTreinoExecucaoExercicio } from "./routes/academiaTreinoExecucaoExercicio"
 
 const app = express();
 
 app.use(cookieParser());
+app.use(express.json());
 
 app.use(
   cors({
@@ -28,5 +31,7 @@ app.get("/online", (req, res) => {
 });
 
 app.use("/academiaTreinoDias", routerAcademiaTreinoDias);
+app.use("/academiaTreinoExecucao", routerAcademiaTreinoExecucao);
+app.use("/academiaTreinoExecucaoExercicio", routerAcademiaTreinoExecucaoExercicio)
 
 export default app;

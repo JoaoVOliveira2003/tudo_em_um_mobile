@@ -1,0 +1,43 @@
+UPDATE academia_exercicio
+SET
+    descricao = CASE id
+        WHEN 1 THEN 'Execução do supino reto com barra, trabalhando principalmente o peitoral maior, com auxílio dos tríceps e deltoides anteriores.'
+        WHEN 2 THEN 'Execução do supino inclinado com halteres, enfatizando a porção superior do peitoral.'
+        WHEN 3 THEN 'Execução do crucifixo inclinado, trabalhando a porção superior do peitoral através da adução dos braços.'
+        WHEN 4 THEN 'Elevação lateral dos braços com halteres, trabalhando principalmente o deltoide lateral.'
+        WHEN 5 THEN 'Desenvolvimento com barra acima da cabeça, trabalhando principalmente os deltoides e tríceps.'
+        WHEN 6 THEN 'Extensão dos cotovelos na polia, trabalhando principalmente o tríceps braquial.'
+        WHEN 7 THEN 'Extensão dos cotovelos acima da cabeça, trabalhando o tríceps braquial.'
+        WHEN 8 THEN 'Remada curvada com barra, trabalhando os músculos das costas, especialmente dorsais e romboides.'
+        WHEN 9 THEN 'Puxada vertical na polia, direcionada principalmente ao latíssimo do dorso.'
+        WHEN 10 THEN 'Remada baixa com pegada neutra utilizando triângulo, trabalhando dorsais e músculos da região central das costas.'
+        WHEN 11 THEN 'Flexão dos cotovelos com barra, trabalhando principalmente o bíceps braquial.'
+        WHEN 12 THEN 'Rosca alternada com halteres, trabalhando o bíceps de forma unilateral.'
+        WHEN 13 THEN 'Rosca inversa com barra, trabalhando principalmente o braquiorradial e o braquial.'
+        WHEN 14 THEN 'Agachamento livre com barra, trabalhando quadríceps, glúteos e posteriores de coxa.'
+        WHEN 15 THEN 'Leg press, exercício para membros inferiores com ênfase nos quadríceps e participação dos glúteos.'
+        WHEN 16 THEN 'Extensão dos joelhos na cadeira extensora, trabalhando principalmente os quadríceps.'
+        WHEN 17 THEN 'Flexão dos joelhos na mesa flexora, trabalhando principalmente os músculos posteriores da coxa.'
+        WHEN 18 THEN 'Stiff com halteres, trabalhando principalmente os posteriores de coxa e glúteos.'
+    END,
+    caminho_gif = CASE id
+        WHEN 1 THEN 'gifs/supino-reto-com-barra.gif'
+        WHEN 2 THEN 'gifs/supino-inclinado-com-halteres.gif'
+        WHEN 3 THEN 'gifs/crucifixo-inclinado.gif'
+        WHEN 4 THEN 'gifs/elevacao-lateral.gif'
+        WHEN 5 THEN 'gifs/desenvolvimento-com-barra.gif'
+        WHEN 6 THEN 'gifs/triceps-polia.gif'
+        WHEN 7 THEN 'gifs/triceps-frances.gif'
+        WHEN 8 THEN 'gifs/remada-curvada.gif'
+        WHEN 9 THEN 'gifs/puxada-frente.gif'
+        WHEN 10 THEN 'gifs/remada-com-triangulo.gif'
+        WHEN 11 THEN 'gifs/rosca-direta-com-barra.gif'
+        WHEN 12 THEN 'gifs/rosca-alternada-com-halteres.gif'
+        WHEN 13 THEN 'gifs/rosca-inversa-com-barra.gif'
+        WHEN 14 THEN 'gifs/agachamento-livre.gif'
+        WHEN 15 THEN 'gifs/leg-press.gif'
+        WHEN 16 THEN 'gifs/cadeira-extensora.gif'
+        WHEN 17 THEN 'gifs/mesa-flexora.gif'
+        WHEN 18 THEN 'gifs/stiff-com-halteres.gif'
+    END
+WHERE id BETWEEN 1 AND 18;

@@ -53,11 +53,13 @@ import { computed, onMounted, ref } from 'vue'
 import { getDadosTelaInicial } from '../../services/academiaTreinoDia/getDadosTelaInicial'
 import calendario from '../components/calendario.vue'
 import { TreinoDiaInterface } from "../interface/treinoDiaInterface"
+import { useRouter } from 'vue-router'
 
 const dataSelecionada = ref('')
 
 const dados = ref<TreinoDiaInterface[]>([])
 const carregando = ref(true)
+const router = useRouter()
 
 // Agrupa os exercícios de cada treino por grupo muscular
 const treinos = computed(() =>
@@ -75,8 +77,10 @@ const treinos = computed(() =>
 )
 
 function iniciarTreino(treino: TreinoDiaInterface) {
-  // TODO: navegar para a execução do treino
-  console.log('Iniciar treino', treino.id_tipo_treino_dia)
+  router.push({
+    name: 'realizar-treino',
+    params: { id_tipo_treino_dia: treino.id_tipo_treino_dia }
+  })
 }
 
 onMounted(async () => {

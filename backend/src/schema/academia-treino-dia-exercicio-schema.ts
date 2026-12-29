@@ -49,4 +49,14 @@ export class AcademiaTreinoDiaExercicioQuery {
   schema() {
     return AcademiaTreinoDiaExercicioSchema;
   }
+
+  async getPoridTreinoDia(id_treino_dia: number) {
+    return await AcademiaTreinoDiaExercicioSchema.findAll({
+      attributes: ['id'],
+      where: {
+        id_treino_dia: id_treino_dia
+      },
+    raw: true
+    })
+  }
 }

@@ -1,5 +1,6 @@
-import { DataTypes } from "sequelize";
-import { conecta } from "../config/conecta";
+import { DataTypes, Op } from "sequelize"
+import { conecta } from "../config/conecta"
+import { academiaTreinoExecucaoInterface } from "../interface/academiaTreinoExecucaoInterface"
 
 export const AcademiaTreinoExecucaoSchema = conecta.define(
   "academia_treino_execucao",
@@ -21,7 +22,7 @@ export const AcademiaTreinoExecucaoSchema = conecta.define(
       onDelete: "RESTRICT",
     },
     data: {
-      type: DataTypes.DATEONLY,
+      type: DataTypes.DATE,
       allowNull: false,
     },
     realizado: {
@@ -34,10 +35,34 @@ export const AcademiaTreinoExecucaoSchema = conecta.define(
     tableName: "academia_treino_execucao",
     timestamps: false,
   },
-);
+)
 
 export class AcademiaTreinoExecucaoQuery {
   schema() {
-    return AcademiaTreinoExecucaoSchema;
+    return AcademiaTreinoExecucaoSchema
   }
+
+  async salvar(treinoDia: academiaTreinoExecucaoInterface) {
+    const resultado = await AcademiaTreinoExecucaoSchema.create(treinoDia as any)
+    return resultado.get({ plain: true })
+  }
+
+  async vericarExistenciaTreinoTipoHoje(treinoDia: academiaTreinoExecucaoInterface) {
+    const total = await AcademiaTreinoExecucaoSchema.count({
+      where: {
+        data: { [Op.gte]: new Date().setHours(0, 0, 0, 0) },
+        id_treino_dia: treinoDia.id_treino_dia
+      }
+    },)
+    return total > 0
+  }
+
+
+  async finalizarRelatorio(id: number){
+    const retorno = await AcademiaTreinoExecucaoSchema.update(
+      { realizado: true},
+      { where: {id}}
+    )
+  }
+
 }

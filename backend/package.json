@@ -19,7 +19,7 @@
     "typescript": "^7.1.2"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --inspect src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
   }

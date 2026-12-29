@@ -5,7 +5,6 @@ export async function getDadosTelaInicial() {
     const res = await api.get('/academiaTreinoDias/getDadosCompletosTelaInicial')
     return res.data
   } catch (error) {
-    console.error('4 - Erro na requisição:', error)
     throw error
   }
 }
