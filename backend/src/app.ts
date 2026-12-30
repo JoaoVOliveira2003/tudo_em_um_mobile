@@ -5,6 +5,7 @@ import "dotenv/config";
 
 import "./schema/1associations";
 import { routerAcademiaTreinoDias } from "./routes/academiaTreinoDia";
+import { routerDespertador } from "./routes/despertador";
 import { routerAcademiaTreinoExecucao } from "./routes/academiaTreinoExecucao";
 import { routerAcademiaTreinoExecucaoExercicio } from "./routes/academiaTreinoExecucaoExercicio"
 
@@ -30,6 +31,7 @@ app.get("/online", (req, res) => {
   });
 });
 
+app.use("/despertador", routerDespertador);
 app.use("/academiaTreinoDias", routerAcademiaTreinoDias);
 app.use("/academiaTreinoExecucao", routerAcademiaTreinoExecucao);
 app.use("/academiaTreinoExecucaoExercicio", routerAcademiaTreinoExecucaoExercicio)
