@@ -22,7 +22,7 @@ const itens = [
   { label: 'Academia', icon: 'fitness_center', to: '/academia' },
   { label: 'Alarme', icon: 'alarm', to: '/despertador' },
   { label: 'Metas', icon: 'flag', to: '/metas' },
-  { label: 'Pecados', icon: 'restaurant', to: '/pecados' },
+  { label: 'Pecados', icon: 'psychology', to: '/pecados' },
   { label: 'Financeiro', icon: 'payments', to: '/financeiro' },
 ]
 </script>
