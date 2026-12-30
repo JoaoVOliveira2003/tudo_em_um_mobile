@@ -1,9 +1,14 @@
 import { MetaQuery } from '../../schema/metas-schema'
-import { metaInterface } from '../../interface/metaInterface'
+import { normalizarDadosMeta, validarRelacionamentos } from './validacao'
 
 export async function salvar(
-  dados: metaInterface,
+  dados: unknown,
   meta_query = new MetaQuery(),
 ) {
-  return await meta_query.salvar(dados)
+  const meta = normalizarDadosMeta(dados)
+  const todas = await meta_query.getDados()
+
+  validarRelacionamentos(meta, todas)
+
+  return await meta_query.salvar(meta)
 }

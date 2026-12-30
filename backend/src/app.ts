@@ -36,6 +36,6 @@ app.use("/despertador", routerDespertador);
 app.use("/academiaTreinoDias", routerAcademiaTreinoDias);
 app.use("/academiaTreinoExecucao", routerAcademiaTreinoExecucao);
 app.use("/academiaTreinoExecucaoExercicio", routerAcademiaTreinoExecucaoExercicio)
-app.use("/routerMeta", routerMeta)
+app.use("/meta", routerMeta)
 
 export default app;
