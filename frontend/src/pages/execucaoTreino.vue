@@ -1,53 +1,83 @@
 <template>
-  <div class="q-pa-md">
+  <q-page class="pagina-treino" padding>
     <div v-if="carregando" class="row justify-center q-pa-xl">
-      <q-spinner color="green" size="48px" />
+      <q-spinner color="green-8" size="48px" />
     </div>
 
-    <div v-else-if="!dados.length" class="text-center text-grey q-pa-xl">
-      Nenhum exercício encontrado.
+    <div v-else-if="!dados.length" class="estado-vazio">
+      <q-icon name="fitness_center" size="42px" color="green-8" />
+      <div class="estado-vazio-titulo">Nenhum exercício encontrado</div>
+      <div class="estado-vazio-texto">
+        Não existem exercícios cadastrados para este treino.
+      </div>
     </div>
 
     <template v-else>
-      <div class="text-h6">{{ dados[0]?.nome_treino_dia }}</div>
-      <div class="text-caption text-grey q-mb-md">
-        {{dados.filter((e) => e.realizado).length}} de {{ dados.length }} concluídos
+      <div class="cabecalho-treino">
+        <div class="cabecalho-legenda">SEU TREINO DE HOJE</div>
+
+        <div class="treino-titulo">
+          {{ dados[0]?.nome_treino_dia }}
+        </div>
+
+        <div class="progresso-info">
+          <span>
+            {{dados.filter((e) => e.realizado).length}} de {{ dados.length }} exercícios concluídos
+          </span>
+
+          <span class="progresso-percentual">
+            {{Math.round((dados.filter((e) => e.realizado).length / dados.length) * 100)}}%
+          </span>
+        </div>
+
+        <q-linear-progress :value="dados.filter((e) => e.realizado).length / dados.length" color="green-8"
+          track-color="green-1" rounded size="9px" class="barra-progresso" />
       </div>
 
-      <q-list bordered separator class="rounded-borders q-mb-md">
+      <div class="lista-treino">
         <template v-for="(ex, i) in dados" :key="ex.id_execucao_exercicio">
-          <q-item-label v-if="ex.nome_tipo_treino !== dados[i - 1]?.nome_tipo_treino" header
-            class="text-green-9 text-weight-bold">
-            {{ ex.nome_tipo_treino }}
-          </q-item-label>
+          <div v-if="ex.nome_tipo_treino !== dados[i - 1]?.nome_tipo_treino" class="grupo-muscular">
+            <div class="grupo-linha" />
+            <span>{{ ex.nome_tipo_treino }}</span>
+            <div class="grupo-linha" />
+          </div>
 
-          <q-item clickable :class="{ 'bg-green-1': ex.realizado }" @click="alternar(ex)">
-            <q-item-section>
-              <q-item-label :class="{ 'text-strike text-grey': ex.realizado }">
-                {{ ex.nome_exercicio }}
-              </q-item-label>
-              <q-item-label caption>
-                {{ ex.quantidade_series }} séries x {{ ex.quantidade_repeticoes }} repetições
-              </q-item-label>
-              <q-item-label v-if="ex.descricao_exercicio" caption>
-                {{ ex.descricao_exercicio }}
-              </q-item-label>
-              <q-img v-if="ex.gif_exercicio" :src="ex.gif_exercicio" :alt="ex.nome_exercicio" fit="contain"
-                height="180px" class="q-mt-sm" />
-            </q-item-section>
+          <q-card flat bordered class="card-exercicio" :class="{ 'card-exercicio--realizado': ex.realizado }">
+            <q-item clickable :ripple="false" class="item-exercicio" @click="alternar(ex)">
+              <q-item-section>
+                <q-item-label class="exercicio-nome" :class="{ 'exercicio-nome--realizado': ex.realizado }">
+                  {{ ex.nome_exercicio }}
+                </q-item-label>
 
-            <q-item-section side>
-              <q-icon :name="ex.realizado ? 'check_circle' : 'radio_button_unchecked'"
-                :color="ex.realizado ? 'green' : 'grey'" size="md" />
-            </q-item-section>
-          </q-item>
+                <q-item-label caption class="exercicio-serie">
+                  {{ ex.quantidade_series }} séries
+                  <span class="separador-texto">·</span>
+                  {{ ex.quantidade_repeticoes }} repetições
+                </q-item-label>
+              </q-item-section>
+
+              <q-item-section side>
+                <q-icon :name="ex.realizado ? 'check_circle' : 'radio_button_unchecked'"
+                  :color="ex.realizado ? 'green-8' : 'grey-5'" size="26px" />
+              </q-item-section>
+            </q-item>
+
+            <div v-if="ex.descricao_exercicio" class="exercicio-descricao">
+              {{ ex.descricao_exercicio }}
+            </div>
+
+            <q-img v-if="ex.gif_exercicio" :src="ex.gif_exercicio" :alt="ex.nome_exercicio" fit="contain" height="190px"
+              class="exercicio-gif" />
+          </q-card>
         </template>
-      </q-list>
+      </div>
 
-      <q-btn class="full-width" color="green" size="lg" label="Finalizar treino" :loading="finalizando"
-        @click="finalizar" />
+      <div class="rodape-treino">
+        <q-btn unelevated no-caps class="botao-finalizar" label="Finalizar treino" icon="check_circle" size="lg"
+          :loading="finalizando" @click="finalizar" />
+      </div>
     </template>
-  </div>
+  </q-page>
 </template>
 
 <script lang="ts" setup>
@@ -56,7 +86,8 @@ import { useRouter } from 'vue-router'
 import { salvar } from '../../services/academia_treino_execucao/salvar'
 import { atualizarExercicio } from '../../services/academia_treino_execusao_exercicio/atualizarExercicio'
 import { finalizarTreino } from '../../services/academia_treino_execucao/finalizarTreino'
-import { ExercicioInterface } from "../interface/exercicioInterface"
+import { ExercicioInterface } from '../interface/exercicioInterface'
+import "../css/academia.scss"
 
 const props = defineProps<{ id_tipo_treino_dia: string }>()
 
@@ -110,5 +141,4 @@ async function finalizar() {
     finalizando.value = false
   }
 }
-
 </script>

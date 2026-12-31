@@ -1,0 +1,278 @@
+.pagina-academia {
+  background: #faf7f0;
+  min-height: 100%;
+}
+
+.academia-titulo {
+  color: #133528;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.academia-subtitulo {
+  color: #687168;
+  font-size: 13px;
+  margin-top: 4px;
+  margin-bottom: 22px;
+}
+
+.card-treino {
+  background: #fffdf8;
+  border: 1px solid #e9e4d9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(29, 42, 35, 0.04);
+}
+
+.treino-header {
+  padding: 16px;
+  min-height: 76px;
+}
+
+.treino-nome {
+  color: #1d2a23;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.treino-descricao {
+  color: #687168;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.botao-iniciar {
+  background: #1d4d3a;
+  color: #fffdf8;
+  border-radius: 9px;
+  padding: 7px 16px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.botao-iniciar:active {
+  background: #133528;
+}
+
+.separador {
+  background: #eee9df;
+}
+
+.lista-exercicios {
+  padding: 8px 12px 12px;
+}
+
+.grupo-titulo {
+  color: #2d6a50;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+}
+
+.item-exercicio {
+  min-height: 42px;
+  padding: 5px 12px;
+}
+
+.exercicio-nome {
+  color: #1d2a23;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.exercicio-serie {
+  background: #e3efe7;
+  color: #1d4d3a;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.estado-vazio {
+  background: #fffdf8;
+  border: 1px dashed #d8d0c2;
+  border-radius: 16px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.estado-vazio-titulo {
+  color: #1d2a23;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.estado-vazio-texto {
+  color: #687168;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.pagina-treino {
+  background: #faf7f0;
+  min-height: 100%;
+}
+
+.cabecalho-treino {
+  background: #fffdf8;
+  border: 1px solid #e9e4d9;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.cabecalho-legenda {
+  color: #c79a5b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.treino-titulo {
+  color: #133528;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.progresso-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #687168;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.progresso-percentual {
+  color: #1d4d3a;
+  font-weight: 800;
+}
+
+.barra-progresso {
+  overflow: hidden;
+}
+
+.lista-treino {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grupo-muscular {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2d6a50;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 12px 2px 2px;
+}
+
+.grupo-linha {
+  height: 1px;
+  flex: 1;
+  background: #ded8ca;
+}
+
+.card-exercicio {
+  background: #fffdf8;
+  border: 1px solid #e9e4d9;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.card-exercicio--realizado {
+  background: #f0f6f0;
+  border-color: #c8ddcd;
+}
+
+.item-exercicio {
+  padding: 14px 15px;
+  min-height: 68px;
+}
+
+.exercicio-nome {
+  color: #1d2a23;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exercicio-nome--realizado {
+  color: #687168;
+  text-decoration: line-through;
+}
+
+.exercicio-serie {
+  color: #687168;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.separador-texto {
+  color: #c79a5b;
+  padding: 0 4px;
+}
+
+.exercicio-descricao {
+  color: #687168;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0 15px 12px;
+}
+
+.exercicio-gif {
+  background: #faf7f0;
+  border-top: 1px solid #eee9df;
+  padding: 8px;
+}
+
+.rodape-treino {
+  margin-top: 26px;
+  padding-bottom: 12px;
+}
+
+.botao-finalizar {
+  width: 100%;
+  background: #1d4d3a;
+  color: #fffdf8;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 13px;
+  box-shadow: 0 4px 12px rgba(29, 77, 58, 0.15);
+}
+
+.botao-finalizar:active {
+  background: #133528;
+}
+
+.estado-vazio {
+  background: #fffdf8;
+  border: 1px dashed #d8d0c2;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.estado-vazio-titulo {
+  color: #1d2a23;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.estado-vazio-texto {
+  color: #687168;
+  font-size: 13px;
+  margin-top: 6px;
+}

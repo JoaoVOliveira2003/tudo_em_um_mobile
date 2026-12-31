@@ -1,59 +1,89 @@
 <template>
-  <q-page padding>
-    <div class="text-h5 text-weight-bold text-green-10 q-mb-md">Academia</div>
 
-    <calendario v-model="dataSelecionada" class="q-mb-xl" />
+  <q-page class="pv-pagina pv-tema-virtude">
+    <div class="pv-conteudo">
+      <header class="pv-cabecalho">
+        <div class="pv-cabecalho__texto">
+          <p class="pv-eyebrow">Bora virar o Braum!</p>
+          <h1 class="pv-titulo">Academia</h1>
+          <p class="pv-subtitulo">Planejamento dos treinos !</p>
+        </div>
+      </header>
 
 
-    <div v-if="carregando" class="row justify-center q-pa-xl">
-      <q-spinner color="green-8" size="48px" />
-    </div>
+      <calendario v-model="dataSelecionada" class="q-mb-xl" />
 
-    <div v-else class="column q-gutter-y-md">
-      <q-card v-for="treino in treinos" :key="treino.id_tipo_treino_dia" flat bordered>
-        <q-expansion-item group="treinos" hide-expand-icon header-class="text-green-10">
-          <template #header>
-            <q-item-section>
-              <q-item-label class="text-subtitle1 text-weight-bold">
-                {{ treino.nome_tipo_treino_dia }}<span v-if="treino.proximo_treino"> - Hoje</span>
-              </q-item-label>
-            </q-item-section>
+      <div v-if="carregando" class="row justify-center q-pa-xl">
+        <q-spinner color="green-8" size="48px" />
+      </div>
 
-            <q-item-section side>
-              <q-btn unelevated color="green-8" label="Iniciar" @click.stop="iniciarTreino(treino)" @keyup.stop />
-            </q-item-section>
-          </template>
+      <div v-else class="column q-gutter-y-md">
+        <q-card v-for="treino in treinos" :key="treino.id_tipo_treino_dia" flat bordered class="card-treino">
+          <q-expansion-item group="treinos" hide-expand-icon header-class="treino-header">
+            <template #header>
+              <q-item-section>
+                <q-item-label class="treino-nome">
+                  {{ treino.nome_tipo_treino_dia }}
+                </q-item-label>
 
-          <q-separator />
+                <q-item-label caption class="treino-descricao">
+                  {{ treino.exercicios.length }} exercícios
+                  <span v-if="treino.proximo_treino"> · Hoje</span>
+                </q-item-label>
+              </q-item-section>
 
-          <template v-for="(grupo, index) in treino.grupos" :key="grupo.nome">
-            <q-separator v-if="index > 0" inset />
+              <q-item-section side>
+                <q-btn unelevated no-caps label="Iniciar" class="botao-iniciar" @click.stop="iniciarTreino(treino)" />
+              </q-item-section>
+            </template>
 
-            <q-list dense class="q-py-sm">
-              <q-item-label header class="text-green-9 text-weight-bold">
-                {{ grupo.nome }}
-              </q-item-label>
+            <q-separator class="separador" />
 
-              <q-item v-for="exercicio in grupo.exercicios" :key="exercicio.id_treino_dia_exercicio">
-                <q-item-section>{{ exercicio.nome_exercicio }}</q-item-section>
-                <q-item-section side>
-                  {{ exercicio.qtde_serie }} x {{ exercicio.qtde_repeticao }}
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </template>
-        </q-expansion-item>
-      </q-card>
+            <template v-for="(grupo, index) in treino.grupos" :key="grupo.nome">
+              <q-separator v-if="index > 0" inset class="separador" />
+
+              <q-list dense class="lista-exercicios">
+                <q-item-label header class="grupo-titulo">
+                  {{ grupo.nome }}
+                </q-item-label>
+
+                <q-item v-for="exercicio in grupo.exercicios" :key="exercicio.id_treino_dia_exercicio"
+                  class="item-exercicio">
+                  <q-item-section>
+                    <q-item-label class="exercicio-nome">
+                      {{ exercicio.nome_exercicio }}
+                    </q-item-label>
+                  </q-item-section>
+
+                  <q-item-section side>
+                    <div class="exercicio-serie">
+                      {{ exercicio.qtde_serie }} × {{ exercicio.qtde_repeticao }}
+                    </div>
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </template>
+          </q-expansion-item>
+        </q-card>
+      </div>
+      <div v-if="treinos.length === 0" class="estado-vazio">
+        <div class="estado-vazio-titulo">Nenhum treino encontrado</div>
+        <div class="estado-vazio-texto">
+          Seus treinos cadastrados aparecerão aqui.
+        </div>
+      </div>
     </div>
   </q-page>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { getDadosTelaInicial } from '../../services/academiaTreinoDia/getDadosTelaInicial'
 import calendario from '../components/calendario.vue'
-import { TreinoDiaInterface } from "../interface/treinoDiaInterface"
-import { useRouter } from 'vue-router'
+import { TreinoDiaInterface } from '../interface/treinoDiaInterface'
+import "../css/academia.scss"
+import "../css/style.scss"
 
 const dataSelecionada = ref('')
 
@@ -61,7 +91,6 @@ const dados = ref<TreinoDiaInterface[]>([])
 const carregando = ref(true)
 const router = useRouter()
 
-// Agrupa os exercícios de cada treino por grupo muscular
 const treinos = computed(() =>
   dados.value.map((treino) => {
     const nomes = [...new Set(treino.exercicios.map((e) => e.nome_tipo_treino))]
@@ -79,7 +108,7 @@ const treinos = computed(() =>
 function iniciarTreino(treino: TreinoDiaInterface) {
   router.push({
     name: 'realizar-treino',
-    params: { id_tipo_treino_dia: treino.id_tipo_treino_dia }
+    params: { id_tipo_treino_dia: treino.id_tipo_treino_dia },
   })
 }
 
