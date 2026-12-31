@@ -1,8 +1,5 @@
 <template>
-  <q-page
-    class="pv-pagina"
-    :class="abaAtiva === 'pecado' ? 'pv-tema-pecado' : 'pv-tema-virtude'"
-  >
+  <q-page class="pv-pagina" :class="abaAtiva === 'pecado' ? 'pv-tema-pecado' : 'pv-tema-virtude'">
     <div class="pv-conteudo">
       <header class="pv-cabecalho">
         <div class="pv-cabecalho__texto">
@@ -14,33 +11,17 @@
           </p>
         </div>
 
-        <q-btn
-          v-if="!carregando && !erroCarregamento"
-          unelevated
-          no-caps
-          icon="add"
-          label="Novo registro"
-          class="pv-btn-primario pv-botao-cabecalho"
-          @click="abrirNovoRegistro()"
-        />
+        <q-btn v-if="!carregando && !erroCarregamento" unelevated no-caps icon="add" label="Novo registro"
+          class="pv-btn-primario pv-botao-cabecalho" @click="abrirNovoRegistro()" />
       </header>
 
-      <div
-        v-if="carregando"
-        class="pv-carregando"
-        aria-live="polite"
-        aria-busy="true"
-      >
+      <div v-if="carregando" class="pv-carregando" aria-live="polite" aria-busy="true">
         <span class="pv-sr-only">Carregando seu diário...</span>
         <div class="pv-esqueleto pv-esqueleto--resumo" aria-hidden="true" />
         <div class="pv-esqueleto pv-esqueleto--abas" aria-hidden="true" />
         <div class="pv-esqueleto pv-esqueleto--secao" aria-hidden="true" />
         <div class="pv-esqueleto-grade" aria-hidden="true">
-          <div
-            v-for="numero in 4"
-            :key="numero"
-            class="pv-esqueleto pv-esqueleto--cartao"
-          />
+          <div v-for="numero in 4" :key="numero" class="pv-esqueleto pv-esqueleto--cartao" />
         </div>
       </div>
 
@@ -50,14 +31,8 @@
         </span>
         <h2 class="pv-erro__titulo">Não foi possível abrir seu diário</h2>
         <p class="pv-erro__texto">{{ erroCarregamento }}</p>
-        <q-btn
-          unelevated
-          no-caps
-          icon="refresh"
-          label="Tentar novamente"
-          class="pv-btn-acao"
-          @click="carregarDadosIniciais"
-        />
+        <q-btn unelevated no-caps icon="refresh" label="Tentar novamente" class="pv-btn-acao"
+          @click="carregarDadosIniciais" />
       </div>
 
       <template v-else>
@@ -101,16 +76,8 @@
 
           <div class="pv-resumo__barra" role="img" :aria-label="rotuloBarra">
             <template v-if="totalMes > 0">
-              <span
-                v-if="pecadosMes > 0"
-                class="pv-resumo__barra--pecado"
-                :style="{ flexGrow: pecadosMes }"
-              />
-              <span
-                v-if="virtudesMes > 0"
-                class="pv-resumo__barra--virtude"
-                :style="{ flexGrow: virtudesMes }"
-              />
+              <span v-if="pecadosMes > 0" class="pv-resumo__barra--pecado" :style="{ flexGrow: pecadosMes }" />
+              <span v-if="virtudesMes > 0" class="pv-resumo__barra--virtude" :style="{ flexGrow: virtudesMes }" />
             </template>
             <span v-else class="pv-resumo__vazio" />
           </div>
@@ -121,34 +88,15 @@
           </p>
         </section>
 
-        <div
-          class="pv-seletor"
-          role="tablist"
-          aria-label="Alternar entre pecados e virtudes"
-        >
-          <button
-            v-for="aba in ABAS"
-            :id="`pv-aba-${aba.id}`"
-            :key="aba.id"
-            type="button"
-            role="tab"
-            :aria-selected="abaAtiva === aba.id"
-            aria-controls="pv-painel-jornada"
-            :aria-label="`${aba.rotulo}: ${contagemDaAba(aba.id)} ${
-              contagemDaAba(aba.id) === 1 ? 'registro' : 'registros'
-            } neste mês`"
-            :tabindex="abaAtiva === aba.id ? 0 : -1"
-            :class="[
+        <div class="pv-seletor" role="tablist" aria-label="Alternar entre pecados e virtudes">
+          <button v-for="aba in ABAS" :id="`pv-aba-${aba.id}`" :key="aba.id" type="button" role="tab"
+            :aria-selected="abaAtiva === aba.id" aria-controls="pv-painel-jornada" :aria-label="`${aba.rotulo}: ${contagemDaAba(aba.id)} ${contagemDaAba(aba.id) === 1 ? 'registro' : 'registros'
+              } neste mês`" :tabindex="abaAtiva === aba.id ? 0 : -1" :class="[
               'pv-seletor__aba',
               `pv-seletor__aba--${aba.id}`,
               { 'pv-seletor__aba--ativo': abaAtiva === aba.id }
-            ]"
-            @click="selecionarAba(aba.id)"
-            @keydown.right.prevent="moverAba(1)"
-            @keydown.left.prevent="moverAba(-1)"
-            @keydown.home.prevent="selecionarAba('pecado', true)"
-            @keydown.end.prevent="selecionarAba('virtude', true)"
-          >
+            ]" @click="selecionarAba(aba.id)" @keydown.right.prevent="moverAba(1)" @keydown.left.prevent="moverAba(-1)"
+            @keydown.home.prevent="selecionarAba('pecado', true)" @keydown.end.prevent="selecionarAba('virtude', true)">
             <q-icon :name="aba.icone" size="19px" aria-hidden="true" />
             <span>{{ aba.rotulo }}</span>
             <span class="pv-seletor__contagem" aria-hidden="true">
@@ -157,12 +105,7 @@
           </button>
         </div>
 
-        <div
-          id="pv-painel-jornada"
-          class="pv-painel"
-          role="tabpanel"
-          :aria-labelledby="`pv-aba-${abaAtiva}`"
-        >
+        <div id="pv-painel-jornada" class="pv-painel" role="tabpanel" :aria-labelledby="`pv-aba-${abaAtiva}`">
           <section class="pv-secao" aria-labelledby="pv-titulo-tipos">
             <div class="pv-secao__cabecalho">
               <div>
@@ -177,77 +120,38 @@
             </div>
 
             <div v-if="tiposAtivos.length" class="pv-grade-tipos">
-              <article
-                v-for="tipo in tiposAtivos"
-                :key="tipo.id"
-                class="pv-cartao-tipo"
-              >
+              <article v-for="tipo in tiposAtivos" :key="tipo.id" class="pv-cartao-tipo">
                 <div class="pv-cartao-tipo__topo">
                   <span class="pv-icone-tipo" aria-hidden="true">
-                    <q-icon
-                      :name="iconeDoTipo(tipo.nome, abaAtiva)"
-                      size="22px"
-                    />
+                    <q-icon :name="iconeDoTipo(tipo.nome, abaAtiva)" size="22px" />
                   </span>
 
-                  <div
-                    :class="[
-                      'pv-cartao-tipo__contagem',
-                      {
-                        'pv-cartao-tipo__contagem--ativa':
-                          (contagemMensalPorTipo[tipo.id] ?? 0) > 0
-                      }
-                    ]"
-                  >
+                  <div :class="[
+                    'pv-cartao-tipo__contagem',
+                    {
+                      'pv-cartao-tipo__contagem--ativa':
+                        (contagemMensalPorTipo[tipo.id] ?? 0) > 0
+                    }
+                  ]">
                     <strong>{{ contagemMensalPorTipo[tipo.id] ?? 0 }}</strong>
                     <span>no mês</span>
                   </div>
 
-                  <q-btn
-                    flat
-                    round
-                    dense
-                    icon="more_vert"
-                    size="sm"
-                    class="pv-cartao-tipo__menu"
-                    :aria-label="`Mais ações para ${tipo.nome}`"
-                  >
-                    <q-menu
-                      auto-close
-                      anchor="bottom right"
-                      self="top right"
-                      class="pv-menu-acao"
-                    >
+                  <q-btn flat round dense icon="more_vert" size="sm" class="pv-cartao-tipo__menu"
+                    :aria-label="`Mais ações para ${tipo.nome}`">
+                    <q-menu auto-close anchor="bottom right" self="top right" class="pv-menu-acao">
                       <q-list dense style="min-width: 176px">
-                        <q-item
-                          v-ripple
-                          clickable
-                          v-close-popup
-                          @click="abrirEdicaoTipo(tipo)"
-                        >
+                        <q-item v-ripple clickable v-close-popup @click="abrirEdicaoTipo(tipo)">
                           <q-item-section avatar>
-                            <q-icon
-                              name="edit"
-                              size="18px"
-                              aria-hidden="true"
-                            />
+                            <q-icon name="edit" size="18px" aria-hidden="true" />
                           </q-item-section>
                           <q-item-section>Editar tipo</q-item-section>
                         </q-item>
 
-                        <q-item
-                          v-ripple
-                          clickable
-                          v-close-popup
-                          class="pv-menu-item--perigo"
-                          @click="pedirExclusaoTipo(tipo)"
-                        >
+                        <q-item v-ripple clickable v-close-popup class="pv-menu-item--perigo"
+                          @click="pedirExclusaoTipo(tipo)">
                           <q-item-section avatar>
-                            <q-icon
-                              name="delete_outline"
-                              size="18px"
-                              aria-hidden="true"
-                            />
+                            <q-icon name="delete_outline" size="18px" aria-hidden="true" />
                           </q-item-section>
                           <q-item-section>Excluir tipo</q-item-section>
                         </q-item>
@@ -261,31 +165,13 @@
                   {{ tipo.descricao || 'Sem descrição.' }}
                 </p>
 
-                <q-btn
-                  flat
-                  no-caps
-                  icon="add"
-                  :label="
-                    abaAtiva === 'pecado' ? 'Registrar' : 'Registrar prática'
-                  "
-                  :aria-label="`Registrar ${
-                    abaAtiva === 'pecado' ? 'ocorrência' : 'prática'
-                  } de ${tipo.nome}`"
-                  class="pv-cartao-tipo__acao"
-                  @click="abrirNovoRegistro(tipo.id)"
-                />
+                <q-btn flat no-caps icon="add" :label="abaAtiva === 'pecado' ? 'Registrar' : 'Registrar prática'
+                  " :aria-label="`Registrar ${abaAtiva === 'pecado' ? 'ocorrência' : 'prática'
+                    } de ${tipo.nome}`" class="pv-cartao-tipo__acao" @click="abrirNovoRegistro(tipo.id)" />
               </article>
 
-              <button
-                type="button"
-                class="pv-cartao-adicionar"
-                @click="abrirModalTipo(abaAtiva)"
-              >
-                <q-icon
-                  name="add_circle_outline"
-                  size="24px"
-                  aria-hidden="true"
-                />
+              <button type="button" class="pv-cartao-adicionar" @click="abrirModalTipo(abaAtiva)">
+                <q-icon name="add_circle_outline" size="24px" aria-hidden="true" />
                 <span>
                   {{
                     abaAtiva === 'pecado'
@@ -298,10 +184,7 @@
 
             <div v-else class="pv-vazio">
               <span class="pv-vazio__icone" aria-hidden="true">
-                <q-icon
-                  :name="abaAtiva === 'pecado' ? 'psychology' : 'spa'"
-                  size="30px"
-                />
+                <q-icon :name="abaAtiva === 'pecado' ? 'psychology' : 'spa'" size="30px" />
               </span>
               <h3 class="pv-vazio__titulo">
                 {{
@@ -317,25 +200,14 @@
                     : 'Adicione uma virtude para começar a cultivar o que importa para você.'
                 }}
               </p>
-              <q-btn
-                unelevated
-                no-caps
-                icon="add"
-                :label="
-                  abaAtiva === 'pecado'
-                    ? 'Adicionar pecado'
-                    : 'Adicionar virtude'
-                "
-                class="pv-btn-acao"
-                @click="abrirModalTipo(abaAtiva)"
-              />
+              <q-btn unelevated no-caps icon="add" :label="abaAtiva === 'pecado'
+                  ? 'Adicionar pecado'
+                  : 'Adicionar virtude'
+                " class="pv-btn-acao" @click="abrirModalTipo(abaAtiva)" />
             </div>
           </section>
 
-          <section
-            class="pv-secao pv-secao--registros"
-            aria-labelledby="pv-titulo-registros"
-          >
+          <section class="pv-secao pv-secao--registros" aria-labelledby="pv-titulo-registros">
             <div class="pv-registros__topo">
               <div>
                 <p class="pv-sobretitulo">Sua história</p>
@@ -344,22 +216,12 @@
                 </h2>
               </div>
 
-              <label
-                class="pv-filtro"
-                :class="{ 'pv-filtro--desabilitado': !tiposAtivos.length }"
-              >
+              <label class="pv-filtro" :class="{ 'pv-filtro--desabilitado': !tiposAtivos.length }">
                 <span class="pv-sr-only">Filtrar registros por tipo</span>
                 <q-icon name="filter_list" size="18px" aria-hidden="true" />
-                <select
-                  v-model.number="filtroTipoId"
-                  :disabled="!tiposAtivos.length"
-                >
+                <select v-model.number="filtroTipoId" :disabled="!tiposAtivos.length">
                   <option :value="0">Todos os tipos</option>
-                  <option
-                    v-for="tipo in tiposAtivos"
-                    :key="tipo.id"
-                    :value="tipo.id"
-                  >
+                  <option v-for="tipo in tiposAtivos" :key="tipo.id" :value="tipo.id">
                     {{ tipo.nome }}
                   </option>
                 </select>
@@ -367,16 +229,8 @@
               </label>
             </div>
 
-            <div
-              v-if="historicoVisivel.length"
-              id="pv-linha-tempo"
-              class="pv-linha-tempo"
-            >
-              <article
-                v-for="item in historicoVisivel"
-                :key="`${item.tipo}-${item.id}`"
-                class="pv-item-registro"
-              >
+            <div v-if="historicoVisivel.length" id="pv-linha-tempo" class="pv-linha-tempo">
+              <article v-for="item in historicoVisivel" :key="`${item.tipo}-${item.id}`" class="pv-item-registro">
                 <span class="pv-item-registro__marcador" aria-hidden="true">
                   <q-icon :name="item.icone" size="19px" />
                 </span>
@@ -386,61 +240,27 @@
                     <h3 class="pv-item-registro__nome">{{ item.nomeTipo }}</h3>
 
                     <p class="pv-item-registro__data">
-                      <q-icon
-                        :name="item.tipo === 'pecado' ? 'schedule' : 'event'"
-                        size="14px"
-                        aria-hidden="true"
-                      />
+                      <q-icon :name="item.tipo === 'pecado' ? 'schedule' : 'event'" size="14px" aria-hidden="true" />
                       <time :datetime="item.dataHora">{{
                         item.dataTexto
-                      }}</time>
+                        }}</time>
                     </p>
 
-                    <q-btn
-                      flat
-                      round
-                      dense
-                      icon="more_horiz"
-                      size="sm"
-                      class="pv-item-registro__menu"
-                      :aria-label="`Ações do registro de ${item.nomeTipo}`"
-                    >
-                      <q-menu
-                        auto-close
-                        anchor="bottom right"
-                        self="top right"
-                        class="pv-menu-acao"
-                      >
+                    <q-btn flat round dense icon="more_horiz" size="sm" class="pv-item-registro__menu"
+                      :aria-label="`Ações do registro de ${item.nomeTipo}`">
+                      <q-menu auto-close anchor="bottom right" self="top right" class="pv-menu-acao">
                         <q-list dense style="min-width: 164px">
-                          <q-item
-                            v-ripple
-                            clickable
-                            v-close-popup
-                            @click="abrirEdicaoRegistro(item)"
-                          >
+                          <q-item v-ripple clickable v-close-popup @click="abrirEdicaoRegistro(item)">
                             <q-item-section avatar>
-                              <q-icon
-                                name="edit"
-                                size="18px"
-                                aria-hidden="true"
-                              />
+                              <q-icon name="edit" size="18px" aria-hidden="true" />
                             </q-item-section>
                             <q-item-section>Editar registro</q-item-section>
                           </q-item>
 
-                          <q-item
-                            v-ripple
-                            clickable
-                            v-close-popup
-                            class="pv-menu-item--perigo"
-                            @click="pedirExclusaoRegistro(item)"
-                          >
+                          <q-item v-ripple clickable v-close-popup class="pv-menu-item--perigo"
+                            @click="pedirExclusaoRegistro(item)">
                             <q-item-section avatar>
-                              <q-icon
-                                name="delete_outline"
-                                size="18px"
-                                aria-hidden="true"
-                              />
+                              <q-icon name="delete_outline" size="18px" aria-hidden="true" />
                             </q-item-section>
                             <q-item-section>Excluir registro</q-item-section>
                           </q-item>
@@ -459,16 +279,12 @@
 
             <div v-else class="pv-vazio pv-vazio--registros">
               <span class="pv-vazio__icone" aria-hidden="true">
-                <q-icon
-                  :name="
-                    filtroTipoId
-                      ? 'inbox'
-                      : abaAtiva === 'pecado'
-                        ? 'history_edu'
-                        : 'self_improvement'
-                  "
-                  size="30px"
-                />
+                <q-icon :name="filtroTipoId
+                    ? 'inbox'
+                    : abaAtiva === 'pecado'
+                      ? 'history_edu'
+                      : 'self_improvement'
+                  " size="30px" />
               </span>
 
               <template v-if="filtroTipoId">
@@ -478,14 +294,8 @@
                 <p class="pv-vazio__texto">
                   Escolha outro tipo ou volte a ver todos os registros.
                 </p>
-                <q-btn
-                  flat
-                  no-caps
-                  icon="clear_all"
-                  label="Ver todos os tipos"
-                  class="pv-btn-texto"
-                  @click="filtroTipoId = 0"
-                />
+                <q-btn flat no-caps icon="clear_all" label="Ver todos os tipos" class="pv-btn-texto"
+                  @click="filtroTipoId = 0" />
               </template>
 
               <template v-else-if="!tiposAtivos.length">
@@ -511,39 +321,19 @@
                       : 'Comece com um pequeno gesto e registre sua primeira prática.'
                   }}
                 </p>
-                <q-btn
-                  unelevated
-                  no-caps
-                  icon="add"
-                  :label="
-                    abaAtiva === 'pecado'
-                      ? 'Registrar pecado'
-                      : 'Registrar prática'
-                  "
-                  class="pv-btn-acao"
-                  @click="abrirNovoRegistro()"
-                />
+                <q-btn unelevated no-caps icon="add" :label="abaAtiva === 'pecado'
+                    ? 'Registrar pecado'
+                    : 'Registrar prática'
+                  " class="pv-btn-acao" @click="abrirNovoRegistro()" />
               </template>
             </div>
 
-            <div
-              v-if="historicoCompleto.length > LIMITE_HISTORICO"
-              class="pv-mais"
-            >
-              <q-btn
-                flat
-                no-caps
-                :icon="mostrarTodos ? 'expand_less' : 'expand_more'"
-                :label="
-                  mostrarTodos
-                    ? 'Mostrar menos'
-                    : `Ver todos os registros (${historicoCompleto.length})`
-                "
-                :aria-expanded="mostrarTodos"
-                aria-controls="pv-linha-tempo"
-                class="pv-btn-texto"
-                @click="mostrarTodos = !mostrarTodos"
-              />
+            <div v-if="historicoCompleto.length > LIMITE_HISTORICO" class="pv-mais">
+              <q-btn flat no-caps :icon="mostrarTodos ? 'expand_less' : 'expand_more'" :label="mostrarTodos
+                  ? 'Mostrar menos'
+                  : `Ver todos os registros (${historicoCompleto.length})`
+                " :aria-expanded="mostrarTodos" aria-controls="pv-linha-tempo" class="pv-btn-texto"
+                @click="mostrarTodos = !mostrarTodos" />
             </div>
           </section>
 
@@ -555,44 +345,20 @@
       </template>
     </div>
 
-    <q-btn
-      v-if="!carregando && !erroCarregamento"
-      round
-      unelevated
-      icon="add"
-      class="pv-fab"
-      aria-label="Novo registro"
-      @click="abrirNovoRegistro()"
-    />
+    <q-btn v-if="!carregando && !erroCarregamento" round unelevated icon="add" class="pv-fab" aria-label="Novo registro"
+      @click="abrirNovoRegistro()" />
 
-    <ModalTipo
-      v-model="modalTipoAberto"
-      :tipo-jornada="tipoJornadaModalTipo"
-      :tipo-em-edicao="tipoEmEdicao"
-      :salvando="salvandoTipo"
-      @salvar="salvarTipoFormulario"
-    />
+    <ModalTipo v-model="modalTipoAberto" :tipo-jornada="tipoJornadaModalTipo" :tipo-em-edicao="tipoEmEdicao"
+      :salvando="salvandoTipo" @salvar="salvarTipoFormulario" />
 
-    <ModalRegistro
-      v-model="modalRegistroAberto"
-      :tipo-inicial="tipoInicialRegistro"
-      :tipo-id-inicial="tipoIdInicialRegistro"
-      :tipos-pecado="dados?.pecado_tipos ?? []"
-      :tipos-virtude="dados?.virtude_tipos ?? []"
-      :edicao="registroEmEdicao"
-      :salvando="salvandoRegistro"
-      @salvar="salvarRegistroFormulario"
-      @criar-tipo="abrirTipoAPartirDoRegistro"
-    />
+    <ModalRegistro v-model="modalRegistroAberto" :tipo-inicial="tipoInicialRegistro"
+      :tipo-id-inicial="tipoIdInicialRegistro" :tipos-pecado="dados?.pecado_tipos ?? []"
+      :tipos-virtude="dados?.virtude_tipos ?? []" :edicao="registroEmEdicao" :salvando="salvandoRegistro"
+      @salvar="salvarRegistroFormulario" @criar-tipo="abrirTipoAPartirDoRegistro" />
 
-    <ModalConfirmacao
-      v-model="modalConfirmacaoAberto"
-      :titulo="confirmacao?.titulo ?? ''"
-      :mensagem="confirmacao?.mensagem ?? ''"
-      :rotulo-confirmar="confirmacao?.rotuloConfirmar ?? 'Excluir'"
-      :carregando="executandoExclusao"
-      @confirmar="confirmarExclusao"
-    />
+    <ModalConfirmacao v-model="modalConfirmacaoAberto" :titulo="confirmacao?.titulo ?? ''"
+      :mensagem="confirmacao?.mensagem ?? ''" :rotulo-confirmar="confirmacao?.rotuloConfirmar ?? 'Excluir'"
+      :carregando="executandoExclusao" @confirmar="confirmarExclusao" />
   </q-page>
 </template>
 
@@ -631,7 +397,7 @@ import { editarTipo } from '../../services/pecadosVirtudes/editarTipo'
 import { getDados } from '../../services/pecadosVirtudes/getDados'
 import { criarRegistro } from '../../services/pecadosVirtudes/salvarRegistro'
 import { salvarTipo } from '../../services/pecadosVirtudes/salvarTipo'
-import '../css/pecadosVirtudes.scss'
+import '../css/style.scss'
 
 interface AbaJornada {
   id: TipoJornada
@@ -734,11 +500,9 @@ const mesReferencia = computed(() => descreverPeriodo(referencia.value))
 const rotuloBarra = computed(() => {
   if (totalMes.value === 0) return 'Nenhum registro neste mês'
 
-  return `${pecadosMes.value} ${
-    pecadosMes.value === 1 ? 'registro' : 'registros'
-  } de pecado e ${virtudesMes.value} ${
-    virtudesMes.value === 1 ? 'registro' : 'registros'
-  } de virtude neste mês`
+  return `${pecadosMes.value} ${pecadosMes.value === 1 ? 'registro' : 'registros'
+    } de pecado e ${virtudesMes.value} ${virtudesMes.value === 1 ? 'registro' : 'registros'
+    } de virtude neste mês`
 })
 
 const mensagemResumo = computed(() => {
@@ -798,7 +562,7 @@ const historicoCompleto = computed<ItemHistorico[]>(() => {
       .sort(
         (a, b) =>
           new Date(b.ocorrido_em).getTime() -
-            new Date(a.ocorrido_em).getTime() || b.id - a.id
+          new Date(a.ocorrido_em).getTime() || b.id - a.id
       )
       .map(registro => {
         const data = new Date(registro.ocorrido_em)
@@ -1111,11 +875,11 @@ function pedirExclusaoTipo(tipo: TipoPecadoVirtude) {
   const quantidade =
     jornada === 'pecado'
       ? estado.pecado_registros.filter(
-          registro => registro.pecado_tipo_id === tipo.id
-        ).length
+        registro => registro.pecado_tipo_id === tipo.id
+      ).length
       : estado.virtude_registros.filter(
-          registro => registro.virtude_tipo_id === tipo.id
-        ).length
+        registro => registro.virtude_tipo_id === tipo.id
+      ).length
 
   let mensagem = `O tipo “${tipo.nome}” será excluído. Essa ação não pode ser desfeita.`
 

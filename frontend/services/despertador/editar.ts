@@ -1,9 +1,9 @@
 import api from '../../utils/apiConector'
-import { DespertadorInterface } from '../../src/interface/despertadorInterface'
+import { despertadorInterface } from '../../src/interface/despertadorInterface'
 
-export async function editar(despertador: DespertadorInterface) {
+export async function editar(despertador: despertadorInterface) {
   try {
-    const res = await api.post('/despertador/editar', {despertador})
+    const res = await api.post('/despertador/editar', { despertador })
     return res.data
   } catch (error) {
     throw error
