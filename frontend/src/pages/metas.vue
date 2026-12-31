@@ -77,24 +77,13 @@ import { editar } from '../../services/meta/editar'
 import { salvar } from '../../services/meta/salvar'
 import { apagar } from '../../services/meta/apagar'
 import calendario from '../components/calendario.vue'
-import MetaItem, { type MetaArvore } from '../components/meta/MetaItem.vue'
-import ModalMeta, { type DadosMeta } from '../components/meta/ModalMeta.vue'
+import MetaItem from '../components/meta/MetaItem.vue'
+import ModalMeta from '../components/meta/ModalMeta.vue'
 import { getDados } from '../../services/meta/getDados'
 import '../css/style.scss'
+import { MetaInterface } from "../interface/metaInterface"
+import { metaArvoreInterface } from "../interface/metaArvoreInterface"
 
-interface MetaInterface {
-  id: number
-  id_meta_pai?: number | null
-  titulo: string
-  descricao?: string
-  tipo_id: number
-  periodicidade_id: number
-  valor_objetivo: number
-  meta_progresso: number
-  data_inicio: string
-  data_fim?: string
-  concluida: boolean
-}
 
 const dataSelecionada = ref('')
 const dados = ref<MetaInterface[]>([])
@@ -124,19 +113,20 @@ const periodicidades: Record<number, string> = {
 }
 
 // monta a árvore inteira, com qualquer quantidade de níveis
-const metas = computed<MetaArvore[]>(() => {
-  const nos = new Map<number, MetaArvore>(
+const metas = computed<metaArvoreInterface[]>(() => {
+  const nos = new Map<number, metaArvoreInterface>(
     dados.value.map(meta => [
-      meta.id,
+      meta.id!,
       {
         ...meta,
-        categoria: categorias[meta.tipo_id] ?? 'Não encontrado',
-        periodicidade: periodicidades[meta.periodicidade_id] ?? 'Não encontrado',
+        categoria: categorias[meta.tipo_id!] ?? 'Não encontrado',
+        periodicidade: periodicidades[meta.periodicidade_id!] ?? 'Não encontrado',
         filhas: [],
       },
     ])
   )
-  const raizes: MetaArvore[] = []
+
+  const raizes: metaArvoreInterface[] = []
 
   for (const no of nos.values()) {
     const pai = no.id_meta_pai ? nos.get(no.id_meta_pai) : undefined
@@ -149,7 +139,7 @@ const metas = computed<MetaArvore[]>(() => {
 })
 
 // mantém a meta se ela ou alguma descendente passar no filtro
-function filtrar(lista: MetaArvore[], concluida: boolean): MetaArvore[] {
+function filtrar(lista: metaArvoreInterface[], concluida: boolean): metaArvoreInterface[] {
   return lista.flatMap(meta => {
     const filhas = filtrar(meta.filhas, concluida)
 
@@ -164,7 +154,7 @@ const metasFiltradas = computed(() => {
 })
 
 const $q = useQuasar()
-const metaEmEdicao = ref<(DadosMeta & { id: number }) | null>(null)
+const metaEmEdicao = ref<(MetaInterface & { id: number }) | null>(null)
 const salvando = ref(false)
 const confirmacaoAberta = ref(false)
 const idParaExcluir = ref<number | null>(null)
@@ -232,18 +222,16 @@ async function confirmarExclusao() {
   }
 }
 
-async function salvarMeta(entrada: DadosMeta) {
+async function salvarMeta(entrada: MetaInterface) {
   salvando.value = true
 
   try {
     const edicao = metaEmEdicao.value
-    const salva = edicao ? await editar(edicao.id, entrada) : await criar(entrada)
+    const salva = edicao ? await editar(entrada) : await salvar(entrada)
     // o formulário só envia depois de validar categoria, periodicidade e objetivo
     const meta = { ...salva, data_fim: salva.data_fim ?? undefined } as MetaInterface
 
-    dados.value = edicao
-      ? dados.value.map(item => (item.id === meta.id ? meta : item))
-      : [...dados.value, meta]
+    dados.value = edicao ? dados.value.map(item => (item.id === meta.id ? meta : item)) : [...dados.value, meta]
 
     modalAberto.value = false
     avisar(edicao ? 'Meta atualizada.' : 'Meta criada.')

@@ -1,6 +1,6 @@
-import { PeriodicidadeMetaLista } from '../../enum/EnumPeriodicidadeMeta'
-import { TipoMetaLista } from '../../enum/EnumTipoMeta'
-import { metaInterface } from '../../interface/metaInterface'
+import { PeriodicidadeMetaLista } from '../enum/EnumPeriodicidadeMeta'
+import { TipoMetaLista } from '../enum/EnumTipoMeta'
+import { metaInterface } from '../interface/metaInterface'
 
 export class MetaErro extends Error {
   readonly status: number

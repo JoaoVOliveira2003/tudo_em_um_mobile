@@ -73,7 +73,6 @@ export class MetaQuery {
 
   async getPorId(id: number): Promise<metaInterface | null> {
     const resultado = await MetaSchema.findByPk(id, { raw: true })
-
     return resultado as unknown as metaInterface | null
   }
 
@@ -83,24 +82,20 @@ export class MetaQuery {
   }
 
   async editar(dados: metaInterface): Promise<metaInterface | null> {
-    const { id, ...campos } = dados
-
-    await MetaSchema.update(campos, {
+    await MetaSchema.update(dados, {
       where: {
-        id,
+        id: dados.id,
       },
     })
-
-    return await this.getPorId(id!)
+    return await this.getPorId(dados.id!)
   }
 
   async apagar(id: number) {
     return await conecta.transaction(async transaction => {
-      // Submetas viram metas principais em vez de serem apagadas junto.
-      await MetaSchema.update(
-        { id_meta_pai: null },
-        { where: { id_meta_pai: id }, transaction },
-      )
+      await MetaSchema.destroy({
+        where: { id_meta_pai: id },
+        transaction,
+      })
 
       return await MetaSchema.destroy({
         where: { id },

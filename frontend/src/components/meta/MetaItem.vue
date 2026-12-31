@@ -46,22 +46,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { metaArvoreInterface } from '@/interface/metaArvoreInterface'
 
-export interface MetaArvore {
-  id: number
-  id_meta_pai?: number | null
-  titulo: string
-  descricao?: string
-  categoria: string
-  periodicidade: string
-  valor_objetivo: number
-  meta_progresso: number
-  data_fim?: string
-  concluida: boolean
-  filhas: MetaArvore[]
-}
-
-const props = defineProps<{ meta: MetaArvore }>()
+const props = defineProps<{ meta: metaArvoreInterface }>()
 
 const emit = defineEmits<{
   editar: [id: number]

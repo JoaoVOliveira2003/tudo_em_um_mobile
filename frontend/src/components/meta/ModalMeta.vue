@@ -61,32 +61,20 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-
-export interface DadosMeta {
-  titulo: string
-  descricao: string
-  tipo_id: number | null
-  periodicidade_id: number | null
-  valor_objetivo: number | null
-  meta_progresso: number
-  data_inicio: string
-  data_fim: string | null
-  concluida: boolean
-  id_meta_pai: number | null
-}
+import { MetaInterface } from '@/interface/metaInterface'
 
 const props = defineProps<{
   modelValue: boolean
   metas: { id: number; titulo: string; id_meta_pai?: number | null }[]
   categorias: Record<number, string>
   periodicidades: Record<number, string>
-  edicao?: (DadosMeta & { id: number }) | null
+  edicao?: (MetaInterface & { id: number }) | null
   salvando?: boolean
 }>()
 
 const emit = defineEmits<{
   'update:modelValue': [valor: boolean]
-  salvar: [dados: DadosMeta]
+  salvar: [dados: MetaInterface]
 }>()
 
 const aberto = computed({
@@ -94,11 +82,12 @@ const aberto = computed({
   set: valor => emit('update:modelValue', valor)
 })
 
-function formularioVazio(): DadosMeta {
+function formularioVazio(): MetaInterface {
   const agora = new Date()
   const hoje = new Date(agora.getTime() - agora.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
   return {
+    id: 0,
     titulo: '',
     descricao: '',
     tipo_id: null,
@@ -112,7 +101,7 @@ function formularioVazio(): DadosMeta {
   }
 }
 
-const formulario = reactive<DadosMeta>(formularioVazio())
+const formulario = reactive<MetaInterface>(formularioVazio())
 const formRef = ref<{ resetValidation: () => void } | null>(null)
 
 const paraOpcoes = (mapa: Record<number, string>) =>
@@ -147,7 +136,7 @@ watch(
 
     if (props.edicao) {
       // copia só os campos do formulário
-      for (const campo of Object.keys(formulario) as (keyof DadosMeta)[]) {
+      for (const campo of Object.keys(formulario) as (keyof MetaInterface)[]) {
         Object.assign(formulario, { [campo]: props.edicao[campo] ?? formulario[campo] })
       }
     }
