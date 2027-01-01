@@ -11,7 +11,7 @@
           @click="abrirModalDespertador()" />
       </header>
 
-      <calendario v-model="dataSelecionada" class="q-mb-xl" />
+      <calendario v-model="dataSelecionada" :eventos="eventosCalendario" class="q-mb-xl" />
 
       <div v-if="listaDespertador.length" class="pv-despertadores">
         <q-card v-for="item in listaDespertador" :key="item.id" flat bordered class="pv-despertador-card">
@@ -150,7 +150,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import calendario from '../components/calendario.vue'
 
@@ -161,11 +161,13 @@ import { apagar } from '../../services/despertador/apagar'
 import { editar } from '../../services/despertador/editar'
 import { getDados } from '../../services/despertador/getDados'
 import { salvar } from '../../services/despertador/salvar'
+import { formatarData } from '@/utils/funcoes'
+import { EnumCategoriaCalendario, CategoriaCalendarioLista } from '@/enum/EnumCategoriaCalendario'
 
 import "../css/despertador.scss"
 import "../css/style.scss"
 
-const dataSelecionada = ref('')
+const dataSelecionada = ref(formatarData(new Date()))
 const modalDespertador = ref(false)
 const modalConfirmacao = ref(false)
 
@@ -185,6 +187,27 @@ const despertador = ref<despertadorInterface>({
   id_dias_semana: [],
   vibrar: true
 })
+
+const eventosCalendario = computed(() =>
+  listaDespertador.value
+    .filter(item => item.ativo)
+    .map(item => {
+      const categoria = CategoriaCalendarioLista.find(
+        categoria => categoria.codigo === EnumCategoriaCalendario.despertador
+      )!
+
+      return {
+        id: item.id!,
+        categoria: categoria.codigo,
+        titulo: item.titulo,
+        horario: item.horario,
+        diasSemana: typeof item.id_dias_semana === 'string'
+          ? item.id_dias_semana.split(',').map(Number)
+          : item.id_dias_semana,
+        cor: categoria.cor
+      }
+    })
+)
 
 onMounted(() => {
   listarDespertadores()

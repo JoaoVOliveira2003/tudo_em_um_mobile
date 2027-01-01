@@ -1,5 +1,5 @@
 <template>
-  <div class="calendario">
+  <div class="calendario q-mb-s">
     <div class="calendario__cabecalho">
       <q-btn round flat icon="chevron_left" class="calendario__navegacao" @click="alterarMes(-1)" />
 
@@ -19,26 +19,88 @@
 
     <div class="calendario__grade">
       <div v-for="(dia, indice) in diasMes" :key="indice" class="calendario__celula">
+
         <button v-if="dia" class="calendario__dia" :class="{
           'calendario__dia--selecionado': dia.data === dataSelecionada,
           'calendario__dia--hoje': dia.data === formatarData(hoje)
         }" @click="selecionarDia(dia.data)">
           {{ dia.numero }}
+
+          <div v-if="eventosDoDia(dia.data).length" class="calendario__marcacoes">
+            <span v-for="evento in eventosDoDia(dia.data).slice(0, 3)" :key="`${evento.categoria}-${evento.id}`"
+              class="calendario__marcacao" :style="{ backgroundColor: evento.cor }" />
+          </div>
         </button>
+
       </div>
     </div>
+
   </div>
+
+  <q-dialog v-model="modalEventos">
+    <q-card class="calendario__modal">
+      <q-card-section>
+        <div class="row items-center justify-between">
+          <div>
+            <div class="text-h6">Eventos do dia</div>
+            <div class="text-caption text-grey">
+              {{ dataModalFormatada }}
+            </div>
+          </div>
+
+          <q-btn flat round dense icon="close" v-close-popup />
+        </div>
+      </q-card-section>
+
+      <q-separator />
+
+      <q-card-section>
+        <div v-if="eventosSelecionados.length" class="column q-gutter-sm">
+          <div v-for="evento in eventosSelecionados" :key="`${evento.categoria}-${evento.id}`"
+            class="calendario__evento">
+            <div class="calendario__evento-cor" :style="{ backgroundColor: evento.cor }" />
+
+            <div class="col">
+              <div class="text-weight-bold">
+                {{ evento.titulo }}
+              </div>
+
+              <div v-if="evento.horario" class="text-caption text-grey">
+                <q-icon name="schedule" size="14px" />
+                {{ evento.horario }}
+              </div>
+
+              <div v-if="evento.descricao" class="text-caption">
+                {{ evento.descricao }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="text-center text-grey q-pa-md">
+          <q-icon name="event_busy" size="32px" />
+          <div class="q-mt-sm">Nenhum evento neste dia.</div>
+        </div>
+      </q-card-section>
+    </q-card>
+  </q-dialog>
+
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import '../css/calendario.scss'
+import { CalendarioEventoInterface } from '@/interface/calendarioEventoInterface'
+import { formatarData } from '@/utils/funcoes'
 
 interface Props {
   modelValue?: string
+  eventos?: CalendarioEventoInterface[]
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  eventos: () => []
+})
 
 const emit = defineEmits<{
   'update:modelValue': [valor: string]
@@ -96,8 +158,40 @@ const diasMes = computed(() => {
   ]
 })
 
+const modalEventos = ref(false)
+const dataModal = ref('')
+
+const eventosSelecionados = computed(() =>
+  dataModal.value ? eventosDoDia(dataModal.value) : []
+)
+
+const dataModalFormatada = computed(() => {
+  if (!dataModal.value) return ''
+
+  return new Date(`${dataModal.value}T12:00:00`)
+    .toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    })
+})
+
+function eventosDoDia(data: string) {
+  const diaSemana = new Date(`${data}T12:00:00`).getDay() + 1
+
+  return props.eventos.filter(evento => {
+    if (evento.data === data) return true
+
+    return evento.diasSemana?.includes(diaSemana) ?? false
+  })
+}
+
 const selecionarDia = (data: string) => {
   emit('update:modelValue', data)
+
+  dataModal.value = data
+  modalEventos.value = true
 }
 
 const alterarMes = (quantidade: number) => {
@@ -106,13 +200,5 @@ const alterarMes = (quantidade: number) => {
     mes.value + quantidade,
     1
   )
-}
-
-const formatarData = (data: Date): string => {
-  const ano = data.getFullYear()
-  const mes = String(data.getMonth() + 1).padStart(2, '0')
-  const dia = String(data.getDate()).padStart(2, '0')
-
-  return `${ano}-${mes}-${dia}`
 }
 </script>

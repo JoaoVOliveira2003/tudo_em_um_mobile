@@ -10,6 +10,7 @@
   --cal-gold: #c79a5b;
 
   width: 100%;
+  margin-bottom: 20px;
   padding: 19px;
   border: 1px solid var(--cal-line);
   border-radius: 22px;
@@ -138,5 +139,51 @@
     &__mes {
       font-size: 21px;
     }
+  }
+}
+
+.calendario__marcacoes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.calendario__marcacao {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+
+.calendario__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.calendario {
+  &__modal {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+  }
+
+  &__evento {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(128, 128, 128, 0.08);
+  }
+
+  &__evento-cor {
+    width: 5px;
+    min-height: 38px;
+    border-radius: 5px;
+    flex-shrink: 0;
   }
 }
