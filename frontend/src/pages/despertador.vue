@@ -145,10 +145,8 @@
         </q-card>
       </q-dialog>
     </div>
+    <q-btn unelevated icon="add" class="pv-fab" aria-label="Nova meta" @click="abrirModalDespertador()" />
   </q-page>
-
-  <q-btn unelevated icon="add" class="pv-fab" aria-label="Nova meta" @click="abrirModalDespertador()" />
-
 </template>
 
 <script lang="ts" setup>
