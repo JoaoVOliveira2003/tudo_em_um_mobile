@@ -9,9 +9,7 @@
           <p class="pv-subtitulo">Planejamento dos treinos !</p>
         </div>
       </header>
-
-
-      <calendario v-model="dataSelecionada" class="q-mb-xl" />
+      <calendario :eventos="dadosCalendario" v-model="dataSelecionada" class="q-mb-xl" />
 
       <div v-if="carregando" class="row justify-center q-pa-xl">
         <q-spinner color="green-8" size="48px" />
@@ -79,14 +77,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getDadosTelaInicial } from '../../services/academiaTreinoDia/getDadosTelaInicial'
 import calendario from '../components/calendario.vue'
 import { TreinoDiaInterface } from '../interface/treinoDiaInterface'
+import { getDadosTelaInicial } from '../../services/academiaTreinoDia/getDadosTelaInicial'
+import { getCalendarioAcademia } from '../../services/calendario/academia'
 import "../css/academia.scss"
 import "../css/style.scss"
+import { CalendarioEventoInterface } from '@/interface/calendarioEventoInterface'
 
 const dataSelecionada = ref('')
 
+const dadosCalendario = ref<CalendarioEventoInterface[]>([])
 const dados = ref<TreinoDiaInterface[]>([])
 const carregando = ref(true)
 const router = useRouter()
@@ -115,6 +116,7 @@ function iniciarTreino(treino: TreinoDiaInterface) {
 onMounted(async () => {
   try {
     dados.value = await getDadosTelaInicial()
+    dadosCalendario.value = await getCalendarioAcademia()
   } catch (error) {
     console.error('Erro ao carregar tela inicial:', error)
   } finally {

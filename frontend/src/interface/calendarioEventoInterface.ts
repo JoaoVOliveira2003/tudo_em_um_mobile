@@ -1,4 +1,5 @@
 import { EnumCategoriaCalendario } from '@/enum/EnumCategoriaCalendario'
+
 export interface CalendarioEventoInterface {
   id: number
   data?: string

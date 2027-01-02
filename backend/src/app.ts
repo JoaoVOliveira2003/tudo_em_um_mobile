@@ -9,6 +9,7 @@ import { routerDespertador } from "./routes/despertador";
 import { routerAcademiaTreinoExecucao } from "./routes/academiaTreinoExecucao";
 import { routerAcademiaTreinoExecucaoExercicio } from "./routes/academiaTreinoExecucaoExercicio"
 import { routerMeta } from "./routes/meta"
+import { routerCalendario } from "./routes/calendario"
 
 const app = express();
 
@@ -37,5 +38,6 @@ app.use("/academiaTreinoDias", routerAcademiaTreinoDias);
 app.use("/academiaTreinoExecucao", routerAcademiaTreinoExecucao);
 app.use("/academiaTreinoExecucaoExercicio", routerAcademiaTreinoExecucaoExercicio)
 app.use("/meta", routerMeta)
+app.use("/calendario", routerCalendario)
 
 export default app;

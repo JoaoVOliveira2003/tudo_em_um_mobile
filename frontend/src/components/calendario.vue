@@ -19,7 +19,6 @@
 
     <div class="calendario__grade">
       <div v-for="(dia, indice) in diasMes" :key="indice" class="calendario__celula">
-
         <button v-if="dia" class="calendario__dia" :class="{
           'calendario__dia--selecionado': dia.data === dataSelecionada,
           'calendario__dia--hoje': dia.data === formatarData(hoje)
@@ -27,14 +26,13 @@
           {{ dia.numero }}
 
           <div v-if="eventosDoDia(dia.data).length" class="calendario__marcacoes">
-            <span v-for="evento in eventosDoDia(dia.data).slice(0, 3)" :key="`${evento.categoria}-${evento.id}`"
-              class="calendario__marcacao" :style="{ backgroundColor: evento.cor }" />
+            <span v-for="evento in eventosDoDia(dia.data).slice(0, 3)"
+              :key="`${evento.categoria}-${evento.id}-${evento.data}`" class="calendario__marcacao"
+              :style="{ backgroundColor: evento.cor }" />
           </div>
         </button>
-
       </div>
     </div>
-
   </div>
 
   <q-dialog v-model="modalEventos">
@@ -43,6 +41,7 @@
         <div class="row items-center justify-between">
           <div>
             <div class="text-h6">Eventos do dia</div>
+
             <div class="text-caption text-grey">
               {{ dataModalFormatada }}
             </div>
@@ -56,7 +55,7 @@
 
       <q-card-section>
         <div v-if="eventosSelecionados.length" class="column q-gutter-sm">
-          <div v-for="evento in eventosSelecionados" :key="`${evento.categoria}-${evento.id}`"
+          <div v-for="evento in eventosSelecionados" :key="`${evento.categoria}-${evento.id}-${evento.data}`"
             class="calendario__evento">
             <div class="calendario__evento-cor" :style="{ backgroundColor: evento.cor }" />
 
@@ -65,9 +64,9 @@
                 {{ evento.titulo }}
               </div>
 
-              <div v-if="evento.horario" class="text-caption text-grey">
+              <div v-if="horarioEvento(evento)" class="text-caption text-grey">
                 <q-icon name="schedule" size="14px" />
-                {{ evento.horario }}
+                {{ horarioEvento(evento) }}
               </div>
 
               <div v-if="evento.descricao" class="text-caption">
@@ -84,7 +83,6 @@
       </q-card-section>
     </q-card>
   </q-dialog>
-
 </template>
 
 <script setup lang="ts">
@@ -181,9 +179,30 @@ function eventosDoDia(data: string) {
   const diaSemana = new Date(`${data}T12:00:00`).getDay() + 1
 
   return props.eventos.filter(evento => {
-    if (evento.data === data) return true
+    if (evento.data) {
+      const dataEvento = evento.data.includes('T')
+        ? formatarData(new Date(evento.data))
+        : evento.data
+
+      if (dataEvento === data) return true
+    }
 
     return evento.diasSemana?.includes(diaSemana) ?? false
+  })
+}
+
+function horarioEvento(evento: CalendarioEventoInterface) {
+  if (evento.horario) return evento.horario
+
+  if (!evento.data?.includes('T')) return ''
+
+  const data = new Date(evento.data)
+
+  if (isNaN(data.getTime())) return ''
+
+  return data.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit'
   })
 }
 
